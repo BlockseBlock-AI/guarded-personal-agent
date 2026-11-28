@@ -1,0 +1,17 @@
+# One container per user is this repo's stand-in for "one virtual machine per user".
+# A container is a weaker boundary than a VM. See docs/architecture.md.
+services:
+  agent:
+    build: .
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # Demos and evaluations need no network at all. Remove this line for `run`,
+    # which has to reach the model provider.
+    network_mode: none
+    tmpfs: [/tmp]
+    volumes:
+      - agent_state:/state
+
+volumes:
+  agent_state: {}
